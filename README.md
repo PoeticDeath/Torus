@@ -79,7 +79,3 @@ gcc torus.c -lm -O2
 - **Malformed sequences are consumed** — every byte through an `M`/`m` terminator is marked processed even if the sequence is malformed, so junk can't accumulate in the buffer; split sequences complete on the next frame.
 - **Zoom requires terminal support** — xterm, GNOME Terminal, kitty, iTerm2, Windows Terminal, WezTerm all send wheel events; the plain Linux console, `TERM=dumb`, and most IDE output panes (stdin redirected) do not. Diagnose in 10 seconds: run `cat -v` in your terminal and scroll — if no `^[[<64;...M` appears, no program-side fix exists; switch terminals.
 - **One exit path** — every stop condition funnels through `while (!stop)` → `restore_terminal()`. Single thing to test: press Ctrl-C, confirm the shell behaves.
-
-## License
-
-MIT — do whatever you want with it.
